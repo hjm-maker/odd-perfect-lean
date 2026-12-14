@@ -1,0 +1,338 @@
+Odd perfect numbers / Lean proof audit
+========================================
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+
+PASS: clean source-only build
+Modules: 31. Public theorems: 163. Private theorems: 75.
+Axioms inspected: 163 / 163 exported theorems.
+Axioms used: Classical.choice, Quot.sound, propext
+Unexpected axioms: none.
+A hypothesis in a theorem type is not an axiom. Check the signatures below.
+Theorem 6.1 first bound (theorem61) only assumes OddPerfect n. The 593/1000 version uses 10^1500 < n.
+Corollary 7.1 also takes the upper estimate [N03] as an explicit argument.
+This is a partial formalization. It does not prove nonexistence of odd perfect numbers.
+
+BUILD
+✔ [2/33] Built OddPerfect.Basic (7.2s)
+✔ [3/33] Built OddPerfect.Rows (4.4s)
+✔ [4/33] Built OddPerfect.Return (4.4s)
+✔ [5/33] Built OddPerfect.Component (2.1s)
+✔ [6/33] Built OddPerfect.Order (2.0s)
+✔ [7/33] Built OddPerfect.SquareLocal (2.2s)
+✔ [8/33] Built OddPerfect.Lifting (3.9s)
+✔ [9/33] Built OddPerfect.Divisors (3.9s)
+✔ [10/33] Built OddPerfect.Spacing (3.0s)
+✔ [11/33] Built OddPerfect.GeneralLocal (2.0s)
+✔ [12/33] Built OddPerfect.Square (3.1s)
+✔ [13/33] Built OddPerfect.General (2.7s)
+✔ [14/33] Built OddPerfect.Radical (2.9s)
+✔ [15/33] Built OddPerfect.TwoWay (2.9s)
+✔ [16/33] Built OddPerfect.Enlarge (3.1s)
+✔ [17/33] Built OddPerfect.CaseIII (3.1s)
+✔ [18/33] Built OddPerfect.Gap (2.7s)
+✔ [19/33] Built OddPerfect.Supply (2.2s)
+✔ [20/33] Built OddPerfect.Costs (4.9s)
+✔ [21/33] Built OddPerfect.ReturnPair (4.0s)
+✔ [22/33] Built OddPerfect.Growth (2.7s)
+✔ [23/33] Built OddPerfect.Minima (3.5s)
+✔ [24/33] Built OddPerfect.Mixed (3.7s)
+✔ [25/33] Built OddPerfect.CaseI (3.8s)
+✔ [26/33] Built OddPerfect.CaseII (3.1s)
+✔ [27/33] Built OddPerfect.PairSupply (3.2s)
+✔ [28/33] Built OddPerfect.PairEasy (2.3s)
+✔ [29/33] Built OddPerfect.Pair (5.2s)
+✔ [30/33] Built OddPerfect.Reduction (6.0s)
+✔ [31/33] Built OddPerfect.Corollaries (6.6s)
+✔ [32/33] Built OddPerfect (5.2s)
+Build completed successfully (33 jobs).
+
+SIGNATURES AND AXIOMS
+OPN.theorem51_general {n p a : Nat} (hn : OddPerfect n) (hp : Prime p) (ha : 0 < a) (d : Exact p a n) :
+  have m := a * (a + 1) + 1;
+  (p ^ a) ^ (2 * m + 1) < (16 * n) ^ m
+OPN.theorem51_linear {n p : Nat} (hn : OddPerfect n) (hp : Prime p) (d : Exact p 1 n) : p ^ 3 ≤ 16 * n
+OPN.theorem51_square {n p : Nat} (hn : OddPerfect n) (hp : Prime p) (d : Exact p 2 n) : p ^ 5 < 64 * n
+OPN.theorem51_non_linear {n p a : Nat} (hn : OddPerfect n) (hp : Prime p) (ha : 2 ≤ a) (d : Exact p a n) :
+  p ^ 5 < 64 * n
+OPN.no_double_return {u p q : Nat} (hu : 3 ≤ u) (ho : u % 2 = 1) (hp : Prime p) (hq : Prime q) (qo : q % 2 = 1)
+  (hpF : p ∣ F u) (hqF : q ∣ F p) : ¬u ^ 2 ∣ q + 1
+OPN.short_return_estimates {u p q A B : Nat} (hu : 2 ≤ u) (hb : F u = B * p) (ha : F p = A * q) (h : u ∣ q + 1) :
+  p ≤ (10 * A * B) ^ 2 ∧ p ^ 3 ≤ 5 ^ 4 * A ^ 2 * u ^ 4 ∧ p ^ 5 ≤ 50 ^ 4 * A ^ 6 * (B * u) ^ 4
+OPN.theorem61 {n : Nat} (hn : OddPerfect n) : rad n ^ 22 ≤ 2 ^ 220 * n ^ 13
+OPN.theorem61_593 {n : Nat} (hn : OddPerfect n) (big : 10 ^ 1500 < n) : rad n ^ 1000 < n ^ 593
+OPN.consequences {l : List Row} (h : Perfect l) (big : 10 ^ 1500 < N l) :
+  RadicalBound l ∧
+    P l ^ 1000 < N l ^ 593 ∧ 2 ^ max 40 l.length * P l ^ 40 < N l ^ 24 ∧ 4 ^ l.length * P l ^ 80 < N l ^ 48
+OPN.corollary71 {n : Nat} (hn : OddPerfect n) (big : 10 ^ 1500 < n) (upper : n < 2 ^ 4 ^ (primeList n).length) :
+  have k := (primeList n).length;
+  2 ^ max 40 k * rad n ^ 40 < n ^ 24 ∧ n < 2 ^ 2 ^ (2 * max 40 k) ∧ n ^ rad n ^ 80 < 2 ^ n ^ 48
+OPN.g3_bound {l : List Row} (h : Perfect l) : 3 ^ g3 l ∣ N l
+OPN.radical_reduction {l : List Row} (h : Perfect l) : RadicalBound l
+OPN.caseII {q p u A : Nat} {t : List Row} {y : Row}
+  (h : Frame [{ p := q, a := 1 }, { p := p, a := 2 }] ({ p := u, a := 2 } :: y :: t) p) (fp : F p = A * q)
+  (du : p ∣ F u) (dy : p ∣ sumRow y) (high : 4 ≤ y.a) : Target p A (W ({ p := u, a := 2 } :: y :: t))
+OPN.caseIII {p q A u v : Nat} {l : List Row}
+  (h : Frame [{ p := q, a := 1 }, { p := p, a := 2 }] ({ p := u, a := 2 } :: { p := v, a := 2 } :: l) p)
+  (fp : F p = A * q) (al : 2 ^ 19 * A < p) (uv : u < v) (du : p ∣ F u) (dv : p ∣ F v) :
+  Target p A (W ({ p := u, a := 2 } :: { p := v, a := 2 } :: l))
+OPN.pair_reductions {u v p q A B t : Nat} (hu : 2 ≤ u) (ap : 0 < A) (tp : 0 < t) (fb : F u = B * p) (fp : F p = A * q)
+  (ret : v ∣ q + 1) (off : Offset u v p t) (pv : p * t ≤ 2 * v) (s : 128 * A * t * u < p) :
+  p ^ 2 * t ≤ 16 * u ^ 3 ∧ p ≤ 6 * A * t ^ 2 * u ∧ t ^ 2 < B
+OPN.second_external {u v p q A B C t R : Nat} (hu : Prime u) (u2 : 2 ≤ u) (v2 : 2 ≤ v) (pp : 0 < p) (ap : 0 < A)
+  (tp : 0 < t) (fb : F u = B * p) (fc : F v = C * p) (fp : F p = A * q) (off : Offset u v p t) (pv : v ≤ 2 * p * t)
+  (s : 128 * A * t * u < p) (h1 : p ^ 2 * t ≤ 16 * u ^ 3) (bt : t ^ 2 < B) (no : ¬u ^ 2 ∣ q + 1)
+  (d : u ^ 2 ∣ (q + 1) * (C * R)) : u ∣ R
+OPN.theorem81_general {q e : Nat} {l : List Row} (h : Perfect ({ p := q, a := e } :: l)) (ho : e % 2 = 1) :
+  have s := geo q e / 2;
+  have U := rad s;
+  have M := prod halfPower l;
+  have B := B8 q s l;
+  N l = M ^ 2 ∧ U ∣ M ∧ q ^ (e - B) * U ^ 4 ≤ 2 * M ^ 4 ∧ (q % 3 = 2 → B = 0)
+OPN.theorem91_g3 {l : List Row} (h : Perfect l) : g3 l ≤ vp 3 (N l)
+OPN.growth0 (k : Nat) : Growth k 8 24
+OPN.growth1 : Growth 13 12 80
+OPN.growth2 : Growth 10 14 120
+OPN.growth3 : Growth 7 15 160
+OPN.lemma63_two {a t : List Row} {r z : Nat} (h : Frame a t z) (hr : Prime r) (zr : z ≤ r) (d : r ^ 2 ∣ S t) :
+  (∃ x, x ∈ t ∧ x.a = 2 ∧ r ∣ sumRow x ∧ r ≤ 2 * x.p) ∨ r ^ 19 * z ^ 2 ≤ 2 ^ 48 * W t ^ 2
+OPN.lemma63_minima {a t : List Row} {u : Row} {s : Nat} (h : Frame (u :: a) t u.p) (ha : a ≠ [])
+  (len : (u :: a).length ≤ 6) (lo : Lower s a) : min (u.p ^ 40) (s ^ 23) ≤ 2 ^ 416 * W t ^ 4
+OPN.caseI {q p x A : Nat} {t : List Row}
+  (h : Frame [{ p := q, a := 1 }, { p := p, a := 2 }] ({ p := x, a := 2 } :: t) p) (fp : F p = A * q) (al : A < p)
+  (d : p ^ 2 ∣ F x) : Target p A (W ({ p := x, a := 2 } :: t))
+OPN.last_target {p A u v t w : Nat} (pp : 0 < p) (ap : 0 < A) (h1 : p ^ 2 * t ≤ 16 * u ^ 3) (h2 : p ≤ 6 * A * t ^ 2 * u)
+  (h3 : p * t ≤ 2 * v) (h : (u * v) ^ 12 * u ^ 10 ≤ 2 ^ 230 * w ^ 2 ∨ (u * v) ^ 48 * p ^ 23 ≤ 2 ^ 920 * w ^ 8) :
+  Target p A w
+def OPN.OddPerfect : Nat → Prop :=
+fun n => 0 < n ∧ n % 2 = 1 ∧ sigma n = 2 * n
+def OPN.Exact : Nat → Nat → Nat → Prop :=
+fun p a n => p ^ a ∣ n ∧ ¬p ^ (a + 1) ∣ n
+def OPN.Prime : Nat → Prop :=
+fun p => 1 < p ∧ ∀ (d : Nat), d ∣ p → d = 1 ∨ d = p
+def OPN.divisors : Nat → List Nat :=
+fun n => List.filter (fun d => decide (d ∣ n)) (List.range (n + 1))
+def OPN.primeTest : Nat → Bool :=
+fun n => decide (1 < n) && (divisors n).all fun d => decide (d = 1 ∨ d = n)
+def OPN.primeList : Nat → List Nat :=
+fun n => List.filter primeTest (divisors n)
+def OPN.mulList : List Nat → Nat :=
+fun x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List Nat) → List.below x → Nat) x with
+      | [] => fun x => 1
+      | x :: l => fun x_1 => x * x_1.1)
+      f
+def OPN.rad : Nat → Nat :=
+fun n => mulList (primeList n)
+def OPN.sigma : Nat → Nat :=
+fun n => (divisors n).sum
+def OPN.Target : Nat → Nat → Nat → Prop :=
+fun p A w => p ^ 14 ≤ 2 ^ 200 * A ^ 9 * w
+def OPN.Growth : Nat → Nat → Nat → Prop :=
+fun k b C => ∀ {a t : List Row} {z : Nat}, Frame a t z → a.length ≤ k → z ^ b ≤ 2 ^ C * W t ^ 2
+def OPN.B8 : Nat → Nat → List Row → Nat :=
+fun q s x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List Row) → List.below x → Nat) x with
+      | [] => fun x => 0
+      | r :: l => fun x => (if r.a = 2 ∧ r.p ∣ s then vp q (sumRow r) else 0) + x.1)
+      f
+'OPN.theorem51_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.theorem51_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.theorem51_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.theorem51_non_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.theorem61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.theorem61_593' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.corollary71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.theorem91_g3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.Prime.split' depends on axioms: [propext, Quot.sound]
+'OPN.Prime.power_divisor' depends on axioms: [propext, Quot.sound]
+'OPN.pos_factor' depends on axioms: [propext]
+'OPN.dvd_cut' depends on axioms: [propext]
+'OPN.pow_compare' depends on axioms: [propext]
+'OPN.pow_compare_lt' does not depend on any axioms
+'OPN.F_pos' depends on axioms: [propext, Quot.sound]
+'OPN.F_upper' depends on axioms: [propext, Quot.sound]
+'OPN.F_mod' depends on axioms: [propext]
+'OPN.nine_not_dvd_F' depends on axioms: [propext, Quot.sound]
+'OPN.F_mod_three' depends on axioms: [propext, Quot.sound]
+'OPN.F_divisor_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.prime_F_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.caseI_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.caseI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.caseII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.caseIII_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.last_branch' depends on axioms: [propext, Quot.sound]
+'OPN.last_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.geo_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.linear_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.linear_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.linear_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.bound593' depends on axioms: [propext]
+'OPN.exponent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.consequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.growth0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.supply_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.weight_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.W_take' depends on axioms: [propext, Quot.sound]
+'OPN.W_skip' depends on axioms: [propext, Quot.sound]
+'OPN.supply_pair' depends on axioms: [propext, Quot.sound]
+'OPN.two_copy_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.mem_div' depends on axioms: [propext, Quot.sound]
+'OPN.primeTest_spec' depends on axioms: [propext, Quot.sound]
+'OPN.div_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.split_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.sigma_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.Prime.dvd_pow' depends on axioms: [propext, Quot.sound]
+'OPN.prime_in_rows' depends on axioms: [propext, Quot.sound]
+'OPN.sigma_as_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.primeList_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.rad_as_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.perfect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.exists_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.factor_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.OddPerfect.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.exact_in_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.rad_of_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.exists_exact' depends on axioms: [propext, Quot.sound]
+'OPN.exact_unique' depends on axioms: [propext, Quot.sound]
+'OPN.Exact.mul' depends on axioms: [propext, Quot.sound]
+'OPN.vp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.incoming_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.excess_bound' depends on axioms: [propext, Quot.sound]
+'OPN.lemma62_step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.separated_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.succ_power' depends on axioms: [propext, Quot.sound]
+'OPN.fixed_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pos_power_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.row_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.growth_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.growth1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.growth2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.growth3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.geo_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.lift_geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pow_div_of_geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.unit_row_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.lemma63_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.lemma63_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.minima_or_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.Band.small' depends on axioms: [propext, Quot.sound]
+'OPN.mixed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.short_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.no_power_in_prime_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.caseIII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pair_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pair_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pair_moderate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pair_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.W_pos' depends on axioms: [propext, Quot.sound]
+'OPN.thick_low' depends on axioms: [propext, Quot.sound]
+'OPN.large_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.weight_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.high_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.reduced_weight' depends on axioms: [propext, Quot.sound]
+'OPN.no_direct_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.subset_ratio' depends on axioms: [propext, Quot.sound]
+'OPN.no_square_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.square_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.moderate_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.square_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.small_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.radical_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.no_double_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.short_return_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.short_return_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pair_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.pair_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.second_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.geo_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.geo_pos' depends on axioms: [propext, Quot.sound]
+'OPN.geo_low' depends on axioms: [propext, Quot.sound]
+'OPN.geo_gt' depends on axioms: [propext, Quot.sound]
+'OPN.geo_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.geo_coprime' depends on axioms: [propext, Quot.sound]
+'OPN.geo_mod' depends on axioms: [propext, Quot.sound]
+'OPN.geo_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.Good.tail' does not depend on any axioms
+'OPN.Good.head' does not depend on any axioms
+'OPN.prod_perm' depends on axioms: [propext, Quot.sound]
+'OPN.Perfect.perm' depends on axioms: [propext, Quot.sound]
+'OPN.prod_low' depends on axioms: [propext, Quot.sound]
+'OPN.N_pos' depends on axioms: [propext, Quot.sound]
+'OPN.prod_gt' depends on axioms: [propext, Quot.sound]
+'OPN.prod_append' depends on axioms: [propext]
+'OPN.prod_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.row_supplier' depends on axioms: [propext, Quot.sound]
+'OPN.N_odd' depends on axioms: [propext]
+'OPN.even_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.no_four' depends on axioms: [propext, Quot.sound]
+'OPN.other_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.g3_bound' depends on axioms: [propext, Quot.sound]
+'OPN.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.geo_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.single_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.two_suppliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.square_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.F_square_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.square_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.cancel_left' depends on axioms: [propext, Quot.sound]
+'OPN.prime_coprime' depends on axioms: [propext, Quot.sound]
+'OPN.geo_cancel' depends on axioms: [propext, Quot.sound]
+'OPN.Frame.nonempty' depends on axioms: [propext]
+'OPN.Frame.good' does not depend on any axioms
+'OPN.Frame.thick' depends on axioms: [propext, Quot.sound]
+'OPN.Frame.perm' depends on axioms: [propext, Quot.sound]
+'OPN.Frame.move' depends on axioms: [propext, Quot.sound]
+'OPN.Frame.outside' depends on axioms: [propext, Quot.sound]
+'OPN.Frame.distinct' depends on axioms: [propext, Quot.sound]
+'OPN.two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.double_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.split_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.inside8_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.B8_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OPN.ordinary_square' depends on axioms: [propext, Quot.sound]
+'OPN.theorem81_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA256 OF BUILD INPUTS
+db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean-toolchain
+84d6c561cb782f0b6b073313f91fb131e835d78e69d2c6bf81d5d984b92ae8b8  lakefile.toml
+95b4af6d5d9475b3f78de8db57a3d539c47892b5b86e08be492f2cb1dee5b62e  lake-manifest.json
+f4dc187d87dc7258f260489e6b3fab2f679af97f777f4fe53bee14cca59811f6  OddPerfect.lean
+fa097113294d1df2e685a47a26a327920080164553598623935ab117670600e2  OddPerfect/Basic.lean
+03186b868a4b3d2af63e9c9dd9bb8dd6b320a0a7698d916c3d9b33e3041cd26f  OddPerfect/CaseI.lean
+faf45054a77314cd5b7603ec12a2f6a42c0e4982fda2af30a8f9af918a5cc25b  OddPerfect/CaseII.lean
+824d1eb4434781f2c90c31df29a75d2a589a56472f39ff91171b89f4b909ce8f  OddPerfect/CaseIII.lean
+820dd1976b36622df8142615d4aa8da5c9c9de2e875a57ad4c753760dd40308f  OddPerfect/Component.lean
+341e4e68775379fc268584a7bf888d170992e9701488523780037abad74d36d4  OddPerfect/Corollaries.lean
+1d470a960fdb1aa2e98f3bc1035e86aa209f381844bf0552f1cab1250c359d62  OddPerfect/Costs.lean
+c6c824c8559ceea7ae26576465c8ab3b0045dd032c7eaece4c4896524d988aaf  OddPerfect/Divisors.lean
+94a46ef9e4fd44c2900a4df2affd1dfd1f8f0747fc5c7292673204337f190eed  OddPerfect/Enlarge.lean
+bd26a87af16458db312c3dd880c202e08745cd13a8fa61651fb1c0c5737835bf  OddPerfect/Gap.lean
+d897e86ee7b151dcb9be9ac4c7e163e0445b23ad47d49d68b9c222cf6863073f  OddPerfect/General.lean
+99851af7bbc3783834fc43b613faf7d3ba780f1e225420871d9861fe92947cd2  OddPerfect/GeneralLocal.lean
+0d520887154c2e35796f17bda3c3e3d3f3c6544f51a7a6d072b927fd088708c0  OddPerfect/Growth.lean
+bd9645eaffe97aea6228f4d3bfc61eb95f53e979100b9174d314ad7f2a19db10  OddPerfect/Lifting.lean
+59ae24fc416e89cc4601bb26b0861273dbaddb234683a641fd2e135e149b5dfe  OddPerfect/Minima.lean
+5f564362cd1d5b47bc65fd03e4c6dc34ad481fef5075b43c5f0528f4cc30bc80  OddPerfect/Mixed.lean
+f5a2b75edc1aa190adbfd4548ceb5a5064a068fedc6c4c9272167c2a169bc7cb  OddPerfect/Order.lean
+b662febb1777ea33ccd45e52aa4181ce9bb01b93721ac9955a0dbe10ea00df36  OddPerfect/Pair.lean
+fc346157fd796c63cd11542aca66622951dad35a5265c019b4e62965b88157ce  OddPerfect/PairEasy.lean
+c00bc98c4c9082a328b86315700d9f28e46b67bf98d85780471abbfa4587c570  OddPerfect/PairSupply.lean
+f8533acc696ec700a7500a84d30a0041f9e6b2b9b9ab732902626c52046271c9  OddPerfect/Radical.lean
+20c9da02f57488448150a439b1ede9cf174051311977d1f186c864d7fe6b5d10  OddPerfect/Reduction.lean
+3799f2d873b9e3fff3a0f809a9c586efbc8dae44090644206fd6380e5cdf5ea8  OddPerfect/Return.lean
+242dca155963bf72b198359ca3393deaf1d6ea5f9dad7795e9f3ef34a0b14dc0  OddPerfect/ReturnPair.lean
+ff7593018d2041a7207807ab1086919cfa6796e0aea6a6e6b50c4a822824c827  OddPerfect/Rows.lean
+6c67b44595c5d7e8ac1fd657eb33ce99d37d57ac25e672dbeebae8308ebe4c5f  OddPerfect/Spacing.lean
+28196349bc518830884d0c9ea0321f292e7339ef6c99fd1ff6aa97950d7c8517  OddPerfect/Square.lean
+c7e2c083a30f787fce24f3ea570a665e68c9668d11876d5aa5ef3e2615aaa9b1  OddPerfect/SquareLocal.lean
+55232cf88f8e89d05395f605b7c976c18a559cc65154478465566b12d296c196  OddPerfect/Supply.lean
+4976eaf0d4a6098dab284ffb3abd510f2a50f3c56f9759ca1b636b1a50603ce6  OddPerfect/TwoWay.lean

@@ -1,0 +1,6 @@
+name = "OddPerfectAudit"
+version = "0.1.0"
+defaultTargets = ["OddPerfect"]
+
+[[lean_lib]]
+name = "OddPerfect"
